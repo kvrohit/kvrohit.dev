@@ -1,0 +1,36 @@
+---
+import '../styles/mellow.css';
+import { paletteCss } from '../data/mellow/palette';
+
+const description =
+	'Mellow is a soothing color scheme for Neovim, VS Code, Helix, terminals, and more.';
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/mellow-favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>Mellow: a soothing color scheme</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap"
+		/>
+		<style is:inline set:html={paletteCss}></style>
+		<script is:inline>
+			// Runs before first paint so a saved light preference doesn't flash dark.
+			try {
+				if (localStorage.getItem('mellow-theme') === 'light')
+					document.documentElement.dataset.theme = 'light';
+			} catch {}
+		</script>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

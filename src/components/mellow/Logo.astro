@@ -1,0 +1,30 @@
+<svg viewBox="3 8.5 58 43.5" aria-hidden="true">
+	<path class="left" d="M3 52V26a17.5 17.5 0 0 1 35 0V52H26V26a5.5 5.5 0 0 0-11 0V52Z"></path>
+	<path class="right" d="M26 52V26a17.5 17.5 0 0 1 35 0V52H49V26a5.5 5.5 0 0 0-11 0V52Z"></path>
+	<path class="mix" d="M26 52V26A17.5 17.5 0 0 1 32 12.81A17.5 17.5 0 0 1 38 26V52Z"></path>
+</svg>
+
+<style>
+	svg {
+		display: block;
+		height: 1em;
+		width: auto;
+	}
+
+	.left {
+		fill: var(--m-cyan);
+	}
+
+	.right {
+		fill: var(--m-blue);
+	}
+
+	.mix {
+		fill: var(--m-magenta);
+	}
+
+	/* Light magenta is too close to light cyan for the overlap to show. */
+	:global([data-theme='light']) .mix {
+		fill: var(--m-fg);
+	}
+</style>

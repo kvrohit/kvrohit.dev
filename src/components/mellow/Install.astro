@@ -1,0 +1,178 @@
+---
+const org = 'https://github.com/mellow-theme';
+
+const guides = [
+	{
+		app: 'Neovim',
+		note: 'With vim-plug, in init.vim. Needs Neovim 0.8 or later.',
+		code: "call plug#begin()\nPlug 'mellow-theme/mellow.nvim'\ncall plug#end()\n\ncolorscheme mellow",
+		link: `${org}/mellow.nvim#installation`,
+		linkText: 'Other plugin managers and options',
+	},
+	{
+		app: 'VS Code',
+		note: 'Or search for “Mellow” in the Extensions view.',
+		code: 'code --install-extension kvrohit.mellow-theme',
+		link: 'https://marketplace.visualstudio.com/items?itemName=kvrohit.mellow-theme',
+		linkText: 'View on the marketplace',
+	},
+	{
+		app: 'Helix',
+		note: 'Built in since 22.12. Add this to config.toml.',
+		code: 'theme = "mellow"',
+		link: 'https://docs.helix-editor.com/themes.html',
+		linkText: 'Helix theme docs',
+	},
+	{
+		app: 'kitty',
+		note: 'Uses the themes kitten that ships with kitty.',
+		code: 'kitty +kitten themes mellow',
+		link: `${org}/kitty`,
+		linkText: 'Manual setup',
+	},
+];
+
+const ports = [
+	['Alacritty', `${org}/alacritty`],
+	['bat', `${org}/bat`],
+	['delta', 'https://github.com/dandavison/delta'],
+	['Eclipse', `${org}/eclipse`],
+	['foot', `${org}/foot`],
+	['fzf', `${org}/fzf`],
+	['iTerm2', `${org}/iterm2`],
+	['lazygit', `${org}/lazygit`],
+	['opencode', 'https://opencode.ai/docs/themes/'],
+	['Prism Launcher', 'https://github.com/PrismLauncher/Themes'],
+	['Terminator', `${org}/terminator`],
+	['Warp', `${org}/warp`],
+	['WezTerm', `${org}/wezterm`],
+	['Windows Terminal', `${org}/windows_terminal`],
+];
+---
+
+<section class="section" id="install">
+	<div class="wrap">
+		<h2>Install Mellow</h2>
+		<div class="guides">
+			{
+				guides.map(({ app, note, code, link, linkText }) => (
+					<article>
+						<h3>{app}</h3>
+						<p>{note}</p>
+						<div class="snippet">
+							<pre tabindex="0"><code>{code}</code></pre>
+							<button type="button" data-copy={code} aria-label={`Copy ${app} snippet`}>
+								copy
+							</button>
+						</div>
+						<a href={link}>{linkText}</a>
+					</article>
+				))
+			}
+		</div>
+
+		<h3>Also available for</h3>
+		<ul>
+			{ports.map(([name, url]) => <li><a href={url}>{name}</a></li>)}
+		</ul>
+
+		<p class="variant">
+			Prefer the light variant? It's available in Neovim: set{" "}
+			<code>vim.g.mellow_variant = "light"</code> before loading the color scheme.
+		</p>
+	</div>
+</section>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+		let timer: number;
+		button.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(button.dataset.copy!);
+				button.textContent = 'copied';
+			} catch {
+				button.textContent = 'failed';
+			}
+			clearTimeout(timer);
+			timer = window.setTimeout(() => (button.textContent = 'copy'), 1400);
+		});
+	});
+</script>
+
+<style>
+	.guides {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 3rem 2.5rem;
+		margin-block: 3rem 4rem;
+	}
+
+	h3 {
+		font-size: 1.2rem;
+		font-weight: 500;
+	}
+
+	article p {
+		color: var(--muted);
+	}
+
+	.snippet {
+		display: flex;
+		align-items: flex-start;
+		margin-block: 1rem 0.75rem;
+		background: var(--surface);
+		border-radius: 8px;
+		font: 0.875rem/1.7 var(--mono);
+	}
+
+	.snippet pre {
+		flex: 1;
+		min-width: 0;
+		margin: 0;
+		padding: 0.9rem 1rem;
+		overflow-x: auto;
+		font: inherit;
+	}
+
+	code {
+		font-family: var(--mono);
+	}
+
+	.snippet button {
+		padding: 0.9rem 1rem;
+		color: var(--accent);
+	}
+
+	.snippet button:hover {
+		color: var(--m-fg);
+	}
+
+	article a {
+		color: var(--muted);
+	}
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.75rem;
+		list-style: none;
+		margin: 1rem 0 0;
+		padding: 0;
+	}
+
+	.variant {
+		margin-top: 3rem;
+		color: var(--muted);
+	}
+
+	.variant code {
+		font-size: 0.875rem;
+		color: var(--m-fg);
+	}
+
+	@media (max-width: 760px) {
+		.guides {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

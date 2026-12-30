@@ -1,0 +1,210 @@
+---
+import { base, bright, grays, normal, type ColorName } from '../../data/mellow/palette';
+
+const uses: Partial<Record<ColorName, string>> = {
+	red: 'Errors, deletions',
+	green: 'Strings, additions',
+	yellow: 'Properties, operators',
+	blue: 'Keywords, classes',
+	magenta: 'Numbers, primitives',
+	cyan: 'Parameters, tags',
+};
+const accents = Object.entries(normal).filter(([name]) => name in uses);
+const rows = [
+	{ title: 'Base', colors: { ...base, black: normal.black, white: normal.white } },
+	{ title: 'Bright', colors: bright },
+	{ title: 'Grays', colors: grays },
+];
+---
+
+<section class="section" id="palette">
+	<div class="wrap">
+		<h2>Six accents, each with a purpose</h2>
+		<p class="lede">
+			Names match the theme's own color slots, so what you see here is what you'll find in the
+			config. Select a color to copy its hex.
+		</p>
+
+		<div class="bands">
+			{
+				accents.map(([name, [dark, light]]) => (
+					<button type="button" class="band" data-swatch style={`background:var(--m-${name})`}>
+						<span class="use">{uses[name as ColorName]}</span>
+						<span class="name">{name}</span>
+						<span class="hex" data-dark={dark} data-light={light} />
+					</button>
+				))
+			}
+		</div>
+
+		{
+			rows.map(({ title, colors }) => (
+				<div class="row">
+					<h3>{title}</h3>
+					<div class="chips">
+						{Object.entries(colors).map(([name, [dark, light]]) => (
+							<button type="button" data-swatch>
+								<span class="chip" style={`background:var(--m-${name})`} />
+								<span class="name">{name.replace('bright-', '')}</span>
+								<span class="hex" data-dark={dark} data-light={light} />
+							</button>
+						))}
+					</div>
+				</div>
+			))
+		}
+		<p class="sr" role="status" data-copy-status></p>
+	</div>
+</section>
+
+<script>
+	const status = document.querySelector('[data-copy-status]')!;
+
+	document.querySelectorAll<HTMLButtonElement>('[data-swatch]').forEach((button) => {
+		const hex = button.querySelector<HTMLElement>('.hex')!;
+		let timer: number;
+		button.addEventListener('click', async () => {
+			const value =
+				document.documentElement.dataset.theme === 'light' ? hex.dataset.light! : hex.dataset.dark!;
+			let message = 'Copied';
+			try {
+				await navigator.clipboard.writeText(value);
+			} catch {
+				message = 'Copy failed';
+			}
+			hex.dataset.message = message;
+			status.textContent = `${message}: ${value}`;
+			clearTimeout(timer);
+			timer = window.setTimeout(() => delete hex.dataset.message, 1400);
+		});
+	});
+</script>
+
+<style>
+	.bands {
+		margin-block: 3rem;
+		border-radius: 10px;
+		overflow: hidden;
+	}
+
+	.band {
+		display: grid;
+		grid-template-columns: 1fr 8rem 6.5rem;
+		align-items: center;
+		gap: 1rem;
+		width: 100%;
+		padding: 1.1rem 1.5rem;
+		color: var(--m-bg-dark);
+		text-align: left;
+		transition: padding 0.2s;
+	}
+
+	.band:hover {
+		padding-block: 1.6rem;
+	}
+
+	.band:focus-visible {
+		outline-color: var(--m-bg-dark);
+		outline-offset: -5px;
+	}
+
+	.use {
+		font-size: 1.2rem;
+		font-weight: 500;
+	}
+
+	.name,
+	.hex {
+		font-family: var(--mono);
+		font-size: 0.875rem;
+	}
+
+	.hex::after {
+		content: attr(data-dark);
+	}
+
+	:global([data-theme='light']) .hex::after {
+		content: attr(data-light);
+	}
+
+	.hex[data-message]::after {
+		content: attr(data-message) !important;
+	}
+
+	.row {
+		display: grid;
+		grid-template-columns: 6rem minmax(0, 1fr);
+		gap: 1rem;
+		padding-block: 1.25rem;
+	}
+
+	h3 {
+		font-size: 1rem;
+		font-weight: 500;
+	}
+
+	.chips {
+		display: grid;
+		grid-template-columns: repeat(8, minmax(0, 1fr));
+		gap: 0.75rem;
+	}
+
+	.chips button {
+		display: grid;
+		text-align: left;
+		line-height: 1.5;
+	}
+
+	.chips .name,
+	.chips .hex {
+		font-size: 0.8rem;
+	}
+
+	.chips .hex {
+		color: var(--muted);
+	}
+
+	.chip {
+		height: 3rem;
+		margin-bottom: 0.5rem;
+		border-radius: 6px;
+		border: 1px solid var(--line);
+	}
+
+	.sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	@media (max-width: 760px) {
+		.band {
+			grid-template-columns: 1fr auto;
+			padding-inline: 1.1rem;
+		}
+
+		.band .name {
+			display: none;
+		}
+
+		.use {
+			font-size: 1.05rem;
+		}
+
+		.row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.chips {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.band {
+			transition: none;
+		}
+	}
+</style>

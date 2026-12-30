@@ -1,0 +1,322 @@
+---
+import { Code } from 'astro:components';
+import { roles } from '../../data/mellow/palette';
+import { samples } from '../../data/mellow/samples';
+import { mellow } from '../../data/mellow/shiki-theme';
+
+// Focusing a role fades every token that isn't painted in its color.
+const focusCss = roles
+	.map(
+		({ color }) =>
+			`.editor[data-focus='${color}'] .line span:not([style*='var(--m-${color})']){opacity:.22}`,
+	)
+	.join('');
+---
+
+<style is:inline set:html={focusCss}></style>
+
+<div class="editor">
+	<div class="window">
+		<div class="tabs" role="tablist" aria-label="Code samples">
+			{
+				samples.map(({ id, file, label }, i) => (
+					<button
+						type="button"
+						role="tab"
+						id={`tab-${id}`}
+						aria-controls={`panel-${id}`}
+						aria-selected={i === 0 ? 'true' : 'false'}
+						aria-label={`${label}, ${file}`}
+						tabindex={i === 0 ? 0 : -1}
+						data-label={label}
+					>
+						{file}
+					</button>
+				))
+			}
+		</div>
+		<div class="panels">
+			{
+				samples.map(({ id, code, lang }, i) => (
+					<div
+						role="tabpanel"
+						id={`panel-${id}`}
+						aria-labelledby={`tab-${id}`}
+						class:list={['panel', { active: i === 0 }]}
+					>
+						<Code code={code} lang={lang as any} theme={mellow} />
+					</div>
+				))
+			}
+		</div>
+		<div class="status" aria-hidden="true">
+			<span class="mode">NORMAL</span>
+			<span data-status-file>{samples[0].file}</span>
+			<span class="lang" data-status-lang>{samples[0].label}</span>
+		</div>
+	</div>
+
+	<div class="roles">
+		<p id="roles-label">Pick a color to see where it lands.</p>
+		<ul aria-labelledby="roles-label">
+			{
+				roles.map(({ role, color }) => (
+					<li>
+						<button type="button" data-role={color} aria-pressed="false">
+							<span class="dot" style={`background:var(--m-${color})`} />
+							{role}
+						</button>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</div>
+
+<script>
+	const editor = document.querySelector<HTMLElement>('.editor')!;
+	const tabs = [...editor.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+	const roles = [...editor.querySelectorAll<HTMLButtonElement>('[data-role]')];
+	let pinned: string | undefined;
+
+	const focusRole = (color?: string) => {
+		if (color) editor.dataset.focus = color;
+		else delete editor.dataset.focus;
+	};
+
+	const pin = (color?: string) => {
+		pinned = color;
+		roles.forEach((r) => r.setAttribute('aria-pressed', String(r.dataset.role === color)));
+		focusRole(color);
+	};
+
+	const select = (tab: HTMLButtonElement) => {
+		tabs.forEach((t) => {
+			const active = t === tab;
+			t.setAttribute('aria-selected', String(active));
+			t.tabIndex = active ? 0 : -1;
+			document.getElementById(t.getAttribute('aria-controls')!)!.classList.toggle('active', active);
+		});
+		editor.querySelector('[data-status-file]')!.textContent = tab.textContent!.trim();
+		editor.querySelector('[data-status-lang]')!.textContent = tab.dataset.label!;
+
+		// Not every language uses every color.
+		const panel = editor.querySelector('.panel.active')!;
+		roles.forEach((r) => {
+			r.disabled = !panel.querySelector(`.line [style*="var(--m-${r.dataset.role})"]`);
+		});
+		if (roles.some((r) => r.disabled && r.dataset.role === pinned)) pin();
+	};
+
+	tabs.forEach((tab, i) => {
+		tab.addEventListener('click', () => select(tab));
+		tab.addEventListener('keydown', (e) => {
+			const next = {
+				ArrowRight: tabs[(i + 1) % tabs.length],
+				ArrowLeft: tabs.at(i - 1),
+				Home: tabs[0],
+				End: tabs.at(-1),
+			}[e.key];
+			if (!next) return;
+			e.preventDefault();
+			select(next);
+			next.focus();
+		});
+	});
+
+	roles.forEach((r) => {
+		const color = r.dataset.role;
+		r.addEventListener('click', () => pin(pinned === color ? undefined : color));
+		r.addEventListener('pointerenter', (e) => {
+			if (e.pointerType === 'mouse' && !r.disabled) focusRole(color);
+		});
+		r.addEventListener('pointerleave', () => focusRole(pinned));
+	});
+
+	select(tabs[0]);
+</script>
+
+<style>
+	.editor {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 15rem;
+		gap: 2.5rem;
+		align-items: center;
+	}
+
+	.window {
+		box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.45);
+	}
+
+	:global([data-theme='light']) .window {
+		box-shadow: 0 30px 80px -40px rgb(77 75 101 / 0.45);
+	}
+
+	.tabs {
+		display: flex;
+		overflow-x: auto;
+		scrollbar-width: none;
+		background: var(--surface);
+		font: 0.875rem var(--mono);
+	}
+
+	.tabs button {
+		padding: 0.75rem 1.1rem;
+		color: var(--muted);
+		white-space: nowrap;
+		box-shadow: inset 0 2px transparent;
+	}
+
+	.tabs button:hover {
+		color: var(--m-fg);
+	}
+
+	.tabs button[aria-selected='true'] {
+		background: var(--m-bg);
+		color: var(--m-fg);
+		box-shadow: inset 0 2px var(--m-blue);
+	}
+
+	.tabs button:focus-visible {
+		outline-offset: -3px;
+	}
+
+	/* Panels share one grid cell so the window keeps its height between tabs. */
+	.panels {
+		display: grid;
+	}
+
+	.panel {
+		grid-area: 1 / 1;
+		min-width: 0;
+		visibility: hidden;
+	}
+
+	.panel.active {
+		visibility: visible;
+	}
+
+	.panel :global(pre) {
+		margin: 0;
+		padding-block: 1.25rem;
+		font: 0.9rem/1.75 var(--mono);
+		overflow-x: auto;
+		tab-size: 2;
+	}
+
+	.panel :global(code) {
+		display: block;
+		width: max-content;
+		min-width: 100%;
+		font: inherit;
+		counter-reset: line;
+	}
+
+	.panel :global(.line) {
+		display: inline-block;
+		width: 100%;
+		padding-right: 1.5rem;
+	}
+
+	.panel :global(.line)::before {
+		counter-increment: line;
+		content: counter(line);
+		display: inline-block;
+		width: 3.25rem;
+		padding-right: 1.5rem;
+		text-align: right;
+		color: var(--m-gray04);
+	}
+
+	.panel :global(.line:nth-child(3)) {
+		background: var(--surface);
+	}
+
+	.panel :global(.line:nth-child(3))::before {
+		color: var(--m-gray06);
+	}
+
+	.panel :global(.line span) {
+		transition: opacity 0.2s;
+	}
+
+	.status {
+		display: flex;
+		gap: 1rem;
+		align-items: center;
+		background: var(--surface);
+		color: var(--muted);
+		font: 0.8rem var(--mono);
+	}
+
+	.mode {
+		padding: 0.4rem 0.9rem;
+		background: var(--m-blue);
+		color: var(--m-bg);
+	}
+
+	.lang {
+		margin-left: auto;
+		padding-right: 1rem;
+	}
+
+	.roles p {
+		color: var(--muted);
+		margin-bottom: 0.75rem;
+	}
+
+	.roles ul {
+		list-style: none;
+		margin: 0 -0.75rem;
+		padding: 0;
+	}
+
+	.roles button {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		width: 100%;
+		padding: 0.5rem 0.75rem;
+		border-radius: 6px;
+		text-align: left;
+	}
+
+	.roles button:hover:enabled,
+	.roles button[aria-pressed='true'] {
+		background: var(--surface);
+	}
+
+	.roles button:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+
+	.dot {
+		flex: none;
+		width: 0.9rem;
+		height: 0.9rem;
+		border-radius: 50%;
+	}
+
+	@media (max-width: 900px) {
+		.editor {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.5rem;
+		}
+
+		.roles ul {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.25rem;
+		}
+
+		.panel :global(pre) {
+			font-size: 0.8rem;
+		}
+
+		.panel :global(.line)::before {
+			width: 2.5rem;
+			padding-right: 1rem;
+		}
+	}
+</style>

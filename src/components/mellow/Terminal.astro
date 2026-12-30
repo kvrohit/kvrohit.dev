@@ -1,0 +1,66 @@
+<section class="section">
+	<div class="wrap grid">
+		<div>
+			<h2>Carries on in the terminal</h2>
+			<p class="lede">
+				Prompts, diffs, and test runs use the same sixteen colors as your editor, so switching
+				windows doesn't mean readjusting your eyes.
+			</p>
+		</div>
+		<!-- prettier-ignore -->
+		<pre class="window" tabindex="0" aria-label="Example terminal session"><span class="blue">~/garden</span> <span class="magenta">main</span> <span class="cyan">❯</span> git diff
+<span class="gray05">diff --git a/tide.rs b/tide.rs</span>
+<span class="cyan">@@ -14,3 +14,3 @@</span> fn main() &#123;
+<span class="bright-red">-    let tide = Tide &#123; height: 2.4, period: 12.0 &#125;;</span>
+<span class="bright-green">+    let tide = Tide &#123; height: 1.8, period: 12.4 &#125;;</span>
+
+<span class="blue">~/garden</span> <span class="magenta">main</span> <span class="cyan">❯</span> cargo test
+<span class="green">   Compiling</span> garden v0.3.0
+<span class="yellow">warning</span>: unused variable: `wind`
+<span class="green">    Finished</span> in 0.84s
+
+test tide::rises ... <span class="green">ok</span>
+test tide::falls ... <span class="green">ok</span>
+test tide::rests ... <span class="red">FAILED</span>
+
+<span class="blue">~/garden</span> <span class="magenta">main</span> <span class="cyan">❯</span> <span class="cursor"> </span></pre>
+	</div>
+</section>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		gap: 3rem;
+		align-items: center;
+	}
+
+	pre {
+		margin: 0;
+		padding: 1.5rem;
+		font: 0.875rem/1.7 var(--mono);
+		overflow-x: auto;
+	}
+
+	.red { color: var(--m-red); }
+	.green { color: var(--m-green); }
+	.yellow { color: var(--m-yellow); }
+	.blue { color: var(--m-blue); }
+	.magenta { color: var(--m-magenta); }
+	.cyan { color: var(--m-cyan); }
+	.bright-red { color: var(--m-bright-red); }
+	.bright-green { color: var(--m-bright-green); }
+	.gray05 { color: var(--m-gray05); }
+	.cursor { background: var(--m-fg); }
+
+	@media (max-width: 900px) {
+		.grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2rem;
+		}
+
+		pre {
+			font-size: 0.8rem;
+		}
+	}
+</style>

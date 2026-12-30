@@ -1,0 +1,118 @@
+---
+import Logo from './Logo.astro';
+---
+
+<header class="wrap">
+	<a class="logo" href="#top" aria-label="Mellow, back to top">
+		<Logo />
+		<span>mellow</span>
+	</a>
+	<nav aria-label="Main">
+		<a href="#palette">Palette</a>
+		<a href="#install">Install</a>
+		<a href="https://github.com/mellow-theme">GitHub</a>
+	</nav>
+	<div class="toggle" role="group" aria-label="Theme variant">
+		<button type="button" data-set-theme="dark" aria-pressed="true">dark</button>
+		<button type="button" data-set-theme="light" aria-pressed="false">light</button>
+	</div>
+</header>
+
+<script>
+	const root = document.documentElement;
+	const buttons = document.querySelectorAll<HTMLButtonElement>('[data-set-theme]');
+
+	const sync = () =>
+		buttons.forEach((b) =>
+			b.setAttribute('aria-pressed', String(b.dataset.setTheme === root.dataset.theme)),
+		);
+
+	buttons.forEach((button) =>
+		button.addEventListener('click', () => {
+			const theme = button.dataset.setTheme!;
+			if (theme === root.dataset.theme) return;
+			const apply = () => {
+				root.dataset.theme = theme;
+				sync();
+			};
+			if (document.startViewTransition) document.startViewTransition(apply);
+			else apply();
+			try {
+				localStorage.setItem('mellow-theme', theme);
+			} catch {}
+		}),
+	);
+
+	sync();
+</script>
+
+<style>
+	header {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+		padding-block: 1.25rem;
+	}
+
+	.logo {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		font: 500 1.75rem/1 var(--mono);
+		letter-spacing: -0.06em;
+		text-decoration: none;
+	}
+
+	nav {
+		display: flex;
+		gap: 1.5rem;
+		margin-left: auto;
+	}
+
+	nav a {
+		text-decoration: none;
+		color: var(--muted);
+	}
+
+	nav a:hover {
+		color: var(--m-fg);
+	}
+
+	.toggle {
+		display: flex;
+		padding: 3px;
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		font: 0.875rem var(--mono);
+	}
+
+	.toggle button {
+		padding: 0.35rem 0.7rem;
+		border-radius: 5px;
+		color: var(--muted);
+	}
+
+	.toggle button[aria-pressed='true'] {
+		background: var(--m-gray02);
+		color: var(--m-fg);
+	}
+
+	@media (max-width: 560px) {
+		header {
+			gap: 1rem;
+		}
+
+		.logo span {
+			display: none;
+		}
+
+		nav {
+			gap: 1rem;
+			font-size: 0.9rem;
+		}
+
+		nav a[href='#palette'] {
+			display: none;
+		}
+	}
+</style>
