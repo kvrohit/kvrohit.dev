@@ -1,22 +1,20 @@
-<header class="font-sans bg-stone-200 border-b border-gray-800">
+<header class="font-sans bg-stone-200">
   <div class="flex">
     <a
       id="logo"
-      class="monoton-regular p-2 flex block justify-center items-center w-24 border-r border-gray-800 font-100 text-5xl tracking-narrow"
+      class="monoton-regular p-2 flex block justify-center items-center w-24 border-r border-gray-400 font-100 text-5xl tracking-narrow"
       href="/"
     >
-      <span>R</span>
+      <span>K</span>
       <span>V</span>
+      <span>R</span>
     </a>
 
     <div class="flex-1"></div>
-    <nav class="flex items-center uppercase text-sm border-l border-gray-800">
+    <nav class="flex items-center uppercase text-sm border-l border-gray-400">
       <ul class="flex px-12 space-x-12">
         <li>
           <a href="/" class="hover:animate-pulse hover:underline">home</a>
-        </li>
-        <li>
-          <a href="/blog" class="hover:animate-pulse hover:underline">blog</a>
         </li>
         <li>
           <a href="/mellow" class="hover:animate-pulse hover:underline"
@@ -25,9 +23,9 @@
         </li>
       </ul>
     </nav>
-    <div class="border-l border-gray-800 w-12 flex flex-col">
+    <div class="border-l border-gray-400 w-12 flex flex-col">
       <a
-        class="h-12 flex items-center justify-center border-b border-gray-800 block hover:bg-stone-800 hover:text-white"
+        class="transition ease-in duration-150 relative h-12 flex items-center justify-center border-b border-gray-400 block hover:bg-stone-800 hover:text-white"
         href="https://github.com/kvrohit"
         target="_blank"
       >
@@ -43,7 +41,7 @@
         </svg>
       </a>
       <a
-        class="h-12 flex items-center justify-center block hover:bg-stone-800 hover:text-white"
+        class="transition ease-in duration-150 h-12 flex items-center justify-center block hover:bg-stone-800 hover:text-white"
         href="https://www.linkedin.com/in/kvrohit/"
         target="_blank"
       >
@@ -73,7 +71,10 @@
     place-items: center;
     span {
       grid-area: 1/1;
-      transition: transform 0.2s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+      transition: transform 0.5s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    }
+    span:nth-child(3) {
+      transform: translateY(-200%);
     }
     span:nth-child(2) {
       transform: translateY(-150%);
@@ -82,9 +83,12 @@
   }
   #logo:hover {
     span:nth-child(1) {
-      transform: translateY(150%);
+      transform: translateY(200%);
     }
     span:nth-child(2) {
+      transform: translateY(150%);
+    }
+    span:nth-child(3) {
       transform: translateY(0);
     }
   }
