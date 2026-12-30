@@ -17,8 +17,14 @@ const { title } = Astro.props as Props;
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap"
+    />
   </head>
-  <body class="bg-stone-200 grid auto-rows-auto">
+  <body class="bg-white text-black grid auto-rows-auto">
     <Header />
     <main class="">
       <slot />
@@ -44,53 +50,9 @@ const { title } = Astro.props as Props;
       </section> -->
     </main>
     <Footer />
-    
     <style>
-      
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-
-      @font-face {
-        font-family: charter;
-        font-style: normal;
-        font-weight: normal;
-        font-stretch: normal;
-        src: url("/fonts/charter_regular.woff2") format("woff2");
-      }
-
-      @font-face {
-        font-family: charter;
-        font-style: italic;
-        font-weight: normal;
-        font-stretch: normal;
-        src: url("/fonts/charter_italic.woff2") format("woff2");
-      }
-
-      @font-face {
-        font-family: charter;
-        font-style: normal;
-        font-weight: bold;
-        font-stretch: normal;
-        src: url("/fonts/charter_bold.woff2") format("woff2");
-      }
-
-      @font-face {
-        font-family: charter;
-        font-style: italic;
-        font-weight: bold;
-        font-stretch: normal;
-        src: url("/fonts/charter_bold_italic.woff2") format("woff2");
-      }
-
-      @font-face {
-        font-family: "Fira Sans";
-        font-style: normal;
-        font-weight: normal;
-        src: url("/fonts/FiraSans-Regular.woff2") format("woff2");
-      }
-
       body {
-        font-family: "Inter", sans-serif;
-        font-weight: 400;
+        font-family: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
       }
     </style>
   </body>

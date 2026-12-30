@@ -1,0 +1,139 @@
+.sheet {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 2rem 1rem 4rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.sheet svg {
+  width: 100%;
+  max-width: 440px; /* keeps label text small when the drawings stack */
+  height: auto;
+}
+
+.sheet .line,
+.sheet .guide,
+.sheet .axis,
+.sheet .shape {
+  fill: none;
+  stroke: #000;
+  stroke-width: 0.6;
+}
+
+.sheet .shape {
+  fill: url(#hatch);
+  stroke-width: 1.2;
+}
+
+.sheet .guide {
+  stroke-dasharray: 5 4;
+}
+
+.sheet .axis {
+  stroke-dasharray: 14 3 2 3;
+}
+
+/* The white edge breaks any line that runs behind a label. */
+.sheet svg text {
+  font-size: 12px;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.letters,
+.mellow {
+  display: grid;
+}
+
+.intro {
+  margin-bottom: 2rem;
+}
+
+.mellow {
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #000;
+}
+
+.note p {
+  max-width: 34ch;
+  margin-block: 0.25rem 1rem;
+}
+
+.note a {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.note a:focus-visible {
+  outline: 1px dashed #000;
+  outline-offset: 4px;
+}
+
+.sheet .shape.cyan {
+  fill: url(#hatch-cyan);
+}
+
+.sheet .shape.blue {
+  fill: url(#hatch-blue);
+}
+
+.ink-cyan,
+.ink-blue {
+  stroke: #000;
+  stroke-width: 0.6;
+}
+
+/* Pointing at the link inks the mark in its real colors. */
+.sheet:has(.note a:is(:hover, :focus-visible)) .shape.cyan {
+  stroke: var(--mellow-cyan);
+}
+
+.sheet:has(.note a:is(:hover, :focus-visible)) .shape.blue {
+  stroke: var(--mellow-blue);
+}
+
+.sheet:has(.note a:is(:hover, :focus-visible)) .ink-cyan {
+  stroke: var(--mellow-cyan);
+  stroke-width: 2.5;
+}
+
+.sheet:has(.note a:is(:hover, :focus-visible)) .ink-blue {
+  stroke: var(--mellow-blue);
+  stroke-width: 2.5;
+}
+
+.mellow .wide {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .sheet {
+    padding-inline: 2rem;
+  }
+
+  .sheet svg {
+    max-width: none;
+  }
+
+  .letters {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mellow {
+    grid-template-columns: 1fr 2fr;
+    gap: 0;
+  }
+
+  .mellow .wide {
+    display: block;
+  }
+
+  .mellow .narrow {
+    display: none;
+  }
+}

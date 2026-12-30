@@ -1,0 +1,56 @@
+---
+import Dimension from "./Dimension.astro";
+import Pointer from "./Pointer.astro";
+
+// K, V and R share a 200 cap height and a 40 stroke. Diagonals follow 3-4-5 (K, R)
+// and 5-12-13 (V) triangles. Guides reach the edges so they join up across letters.
+---
+
+<div class="letters">
+  <svg viewBox="0 0 360 335" role="img" aria-label="Construction drawing of the letter K">
+    <path class="guide" d="M0 70H360M0 270H360"></path>
+    <path
+      class="shape"
+      d="M100 70H140V150L200 70H250L175 170L250 270H200L140 190V270H100Z"></path>
+    <path class="axis" d="M84 170H270"></path>
+    <path class="line" d="M100 64V36M140 64V36M100 276V316M250 276V316"></path>
+    <Dimension from={[100, 42]} to={[140, 42]} label="40" />
+    <Dimension from={[56, 270]} to={[56, 70]} label="200" />
+    <Dimension from={[100, 310]} to={[250, 310]} label="150" />
+    <Pointer points={[[206, 95], [262, 42], [272, 42]]} lines={["arm 53.13°"]} />
+    <Pointer points={[[206, 245], [266, 210], [276, 210]]} lines={["leg", "mirrored"]} />
+  </svg>
+
+  <svg viewBox="0 0 360 335" role="img" aria-label="Construction drawing of the letter V">
+    <path class="guide" d="M0 70H360M0 270H360"></path>
+    <path
+      class="shape"
+      d="M75 70H118.33L180 218L241.67 70H285L201.67 270H158.33Z"></path>
+    <path class="axis" d="M180 40V286"></path>
+    <path class="line" d="M75 276V316M285 276V316"></path>
+    <path
+      class="line"
+      d="M145.4 134.9A90 90 0 0 1 214.6 134.9"
+      marker-start="url(#arrow)"
+      marker-end="url(#arrow)"></path>
+    <text x="180" y="116" text-anchor="middle">45.24°</text>
+    <Dimension from={[75, 310]} to={[285, 310]} label="210" />
+    <Pointer points={[[117, 120], [72, 160], [62, 160]]} lines={["stroke", "40"]} anchor="end" />
+    <Pointer points={[[190, 255], [250, 210], [260, 210]]} lines={["foot, cut", "flat 43.33"]} />
+  </svg>
+
+  <svg viewBox="0 0 360 335" role="img" aria-label="Construction drawing of the letter R">
+    <path class="guide" d="M0 70H360M0 270H360"></path>
+    <path
+      class="shape"
+      fill-rule="evenodd"
+      d="M100 70H180A60 60 0 0 1 189.4 189.25L250 270H200L140 190V270H100ZM140 110H180A20 20 0 0 1 180 150H140Z"
+    ></path>
+    <path class="axis" d="M84 130H254M180 54V206"></path>
+    <path class="line" d="M100 276V316M250 276V316"></path>
+    <Dimension from={[100, 310]} to={[250, 310]} label="150" />
+    <Pointer points={[[222.4, 87.6], [262, 42], [272, 42]]} lines={["R60 bowl"]} tip="arrow" />
+    <Pointer points={[[198.5, 122.3], [264, 104], [274, 104]]} lines={["R20 counter"]} tip="arrow" />
+    <Pointer points={[[206, 245], [266, 210], [276, 210]]} lines={["leg", "as on K"]} />
+  </svg>
+</div>

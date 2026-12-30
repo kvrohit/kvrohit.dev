@@ -1,0 +1,23 @@
+---
+// A measured line with an arrowhead at each end and its value set above it.
+interface Props {
+  from: [number, number];
+  to: [number, number];
+  label: string;
+}
+const { from, to, label } = Astro.props;
+const x = (from[0] + to[0]) / 2;
+const y = (from[1] + to[1]) / 2;
+const vertical = from[0] === to[0];
+---
+
+<path
+  class="line"
+  d={`M${from} L${to}`}
+  marker-start="url(#arrow)"
+  marker-end="url(#arrow)"></path>
+<text
+  x={x}
+  y={y - 5}
+  text-anchor="middle"
+  transform={vertical ? `rotate(-90 ${x} ${y})` : undefined}>{label}</text>

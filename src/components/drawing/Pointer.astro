@@ -1,0 +1,20 @@
+---
+// A leader from a feature (first point) to its label (last point).
+interface Props {
+  points: [number, number][];
+  lines: string[];
+  anchor?: "start" | "middle" | "end";
+  tip?: "dot" | "arrow";
+}
+const { points, lines, anchor = "start", tip = "dot" } = Astro.props;
+const [endX, endY] = points[points.length - 1];
+const x = endX + { start: 5, middle: 0, end: -5 }[anchor];
+// Centered labels sit above the leader; side labels line up with its end.
+const y = anchor === "middle" ? endY - 6 - (lines.length - 1) * 13 : endY + 4;
+---
+
+<path class="line" d={`M${points.join(" L")}`} marker-start={`url(#${tip})`}
+></path>
+<text text-anchor={anchor}>
+  {lines.map((line, i) => <tspan x={x} y={y + i * 13}>{line}</tspan>)}
+</text>
